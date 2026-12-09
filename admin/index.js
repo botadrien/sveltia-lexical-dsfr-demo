@@ -1,5 +1,6 @@
 import CMS from '@sveltia/cms';
 import { registerLexicalDsfr } from './register-dsfr.js';
+import { ensureSeed } from './seed.js';
 
 // CSS DSFR : les createDOM() des nœuds rendent les vrais composants DSFR dans l'éditeur
 import '@gouvfr/dsfr/dist/dsfr.min.css';
@@ -11,5 +12,9 @@ import 'lexical-dsfr/style.css';
 // branche feat/register-lexical-node-on-editor-init, API CMS.registerLexicalNode,
 // hook register() branché via la prop onEditorInit du fork sveltia-ui)
 registerLexicalDsfr(CMS);
+
+// Le dépôt OPFS est partagé avec les autres démos sur cette origine : s'assurer que les
+// fichiers seed de cette démo existent avant le chargement de la collection
+await ensureSeed();
 
 CMS.init();

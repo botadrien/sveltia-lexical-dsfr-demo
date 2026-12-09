@@ -158,3 +158,24 @@ test('4. import du seed riche : les composants DSFR de « Accueil » s\'affichen
   await expect(editor.locator('.fr-callout')).toBeVisible();
   await expect(editor.locator('.fr-accordion')).toBeVisible();
 });
+
+test('5. régression : un dépôt OPFS déjà utilisé par une autre démo sur cette origine ne fait pas apparaître ses entrées', async ({
+  page,
+}) => {
+  // Simule un navigateur ayant déjà ouvert sveltia-custom-lexical-demo sur botadrien.github.io :
+  // le dépôt OPFS sveltia-cms-test existe et contient son dossier `pages/`. Le seed du CMS est
+  // alors sauté, donc cette démo doit recréer elle-même ses fichiers seed dans `content/`.
+  await page.addInitScript(async () => {
+    const root = await navigator.storage.getDirectory();
+    const repo = await root.getDirectoryHandle('sveltia-cms-test', { create: true });
+    const pages = await repo.getDirectoryHandle('pages', { create: true });
+    const file = await pages.getFileHandle('home.md', { create: true });
+    const writable = await file.createWritable();
+    await writable.write('---\ntitle: Home\n---\n\n:::callout info leftover\n');
+    await writable.close();
+  });
+  await signIn(page);
+  await expect(page.getByRole('row', { name: /accueil/i })).toBeVisible();
+  await expect(page.getByRole('row', { name: /édition simple/i })).toBeVisible();
+  await expect(page.getByRole('row', { name: /^home$/i })).toHaveCount(0);
+});

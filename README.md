@@ -32,6 +32,11 @@ comme **vrais nœuds Lexical** dans l'éditeur riche de [Sveltia CMS](https://sv
 - Le backend `test-repo` de Sveltia CMS stocke les modifications dans l'**OPFS**
   du navigateur : la démo fonctionne sans aucun serveur, et vos modifications
   persistent d'une session à l'autre (bouton « Start Demo » sur la page de connexion).
+  Toutes les démos sur `botadrien.github.io` partagent un même dépôt OPFS
+  `sveltia-cms-test` : `admin/seed.js` recopie les fichiers seed manquants de cette
+  démo avant `CMS.init()` pour que les entrées des autres démos n'apparaissent pas
+  ici (test E2E n°5). Vider le cache du navigateur ne vide pas l'OPFS — utiliser
+  « Erase All Data » dans le CMS ou les réglages de données de site du navigateur.
 
 ## Utilisation
 
