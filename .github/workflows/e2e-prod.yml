@@ -16,15 +16,19 @@ jobs:
           node-version: 22
 
       # Pas besoin du build de la démo : on teste le site déployé sur GitHub Pages.
-      # On installe seulement Playwright (version épinglée, navigateurs en cache).
-      - name: Install Playwright
+      # On installe seulement Playwright (version épinglée) dans /tmp/e2e, avec
+      # la config et les specs copiés à côté (la config importe @playwright/test,
+      # résolvable uniquement depuis /tmp/e2e/node_modules).
+      - name: Install Playwright + copy test files
         run: |
           mkdir -p /tmp/e2e && cd /tmp/e2e
           npm init -y
           npm install @playwright/test@1.65.0
           npx playwright install --with-deps chromium
+          cp "$GITHUB_WORKSPACE/playwright.config.js" .
+          cp -r "$GITHUB_WORKSPACE/e2e" .
 
       - name: Run E2E tests against prod
         env:
           BASE_URL: https://botadrien.github.io/sveltia-lexical-dsfr-demo
-        run: cd /tmp/e2e && npx playwright test --config "$GITHUB_WORKSPACE/playwright.config.js"
+        run: cd /tmp/e2e && npx playwright test
