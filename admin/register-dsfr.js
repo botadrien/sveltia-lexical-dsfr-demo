@@ -6,7 +6,7 @@
  * de l'API du fork : CMS.registerEditorComponent({ id, label, icon, node, transformer,
  * createNode, createMarkdown, pattern, toPreview, register }).
  *
- * Voir la branche feat/register-lexical-node-on-editor-init de botadrien/sveltia-cms.
+ * Voir la branche feat/register-editor-component de botadrien/sveltia-cms.
  */
 import MarkdownIt from 'markdown-it';
 import {

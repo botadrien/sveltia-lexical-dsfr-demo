@@ -9,7 +9,7 @@ import '@gouvfr/dsfr/dist/utility/utility.min.css';
 import 'lexical-dsfr/style.css';
 
 // Enregistre les 5 conteneurs DSFR comme nœuds Lexical natifs (fork sveltia-cms :
-// branche feat/register-lexical-node-on-editor-init, API CMS.registerEditorComponent({ node,
+// branche feat/register-editor-component, API CMS.registerEditorComponent({ node,
 // transformer, register }), hook register() branché via la prop `extensions` du fork
 // sveltia-ui)
 registerLexicalDsfr(CMS);
