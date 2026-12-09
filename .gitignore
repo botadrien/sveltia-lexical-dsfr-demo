@@ -1,7 +1,6 @@
 node_modules/
 dist/
 vendor/
-vendor-src/
 test-results/
 playwright-report/
 *.log

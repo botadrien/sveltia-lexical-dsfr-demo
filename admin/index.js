@@ -1,5 +1,5 @@
 import CMS from '@sveltia/cms';
-import { registerLexicalDsfr } from 'lexical-dsfr';
+import { registerLexicalDsfr } from './register-dsfr.js';
 
 // CSS DSFR : les createDOM() des nœuds rendent les vrais composants DSFR dans l'éditeur
 import '@gouvfr/dsfr/dist/dsfr.min.css';

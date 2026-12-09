@@ -38,26 +38,22 @@ mv "$ROOT"/vendor/sveltia-cms-*.tgz "$ROOT/vendor/sveltia-cms.tgz"
 echo ">> OK: vendor/sveltia-cms.tgz"
 
 # markdown-it-dsfr n'est pas publié sur npm : c'est un package local du repo
-# doc-rdv-service-public-eleventy (packages/markdown-it-dsfr) → on le copie tel quel
+# doc-rdv-service-public-eleventy (packages/markdown-it-dsfr) → clone sparse, patché, packé
 echo ">> vendor markdown-it-dsfr depuis botadrien/doc-rdv-service-public-eleventy"
 DOC_REPO="${DOC_RDV_REPO:-https://github.com/botadrien/doc-rdv-service-public-eleventy.git}"
 git clone --depth 1 --branch main --filter=blob:none --sparse "$DOC_REPO" "$ROOT/vendor/src/doc-rdv"
 git -C "$ROOT/vendor/src/doc-rdv" sparse-checkout set packages/markdown-it-dsfr
-rm -rf "$ROOT/vendor-src/markdown-it-dsfr"
-mkdir -p "$ROOT/vendor-src"
-cp -r "$ROOT/vendor/src/doc-rdv/packages/markdown-it-dsfr" "$ROOT/vendor-src/markdown-it-dsfr"
+MD_IT_DSFR="$ROOT/vendor/src/doc-rdv/packages/markdown-it-dsfr"
 # Patch strict-mode : containers.js assigne title_elem/small_class sans déclaration
 # (global implicite OK en CJS sloppy, ReferenceError en ESM strict bundlé par Vite)
-sed -i.bak \
+sed -i \
   -e "s/^                    title_elem = '';/                    var title_elem = '';/" \
   -e "s/^                    small_class = 'fr-alert--sm';/                    var small_class = 'fr-alert--sm';/" \
-  "$ROOT/vendor-src/markdown-it-dsfr/containers.js"
-rm -f "$ROOT/vendor-src/markdown-it-dsfr/containers.js.bak"
-echo ">> OK: vendor-src/markdown-it-dsfr"
+  "$MD_IT_DSFR/containers.js"
 
 # On le pack en tgz (comme sveltia-cms) : consommé via file:vendor/*.tgz, npm
-# copie alors un vrai dossier dans node_modules (le symlink file:<dossier> n'est
-# pas créé de façon fiable selon les versions de npm → build cassé en CI).
-(cd "$ROOT/vendor-src/markdown-it-dsfr" && npm pack --pack-destination "$ROOT/vendor/" >/dev/null)
+# copie alors un vrai dossier dans node_modules (le symlink file:<dossier>
+# n'est pas créé de façon fiable selon les versions de npm → build cassé en CI).
+(cd "$MD_IT_DSFR" && npm pack --pack-destination "$ROOT/vendor/" >/dev/null)
 mv "$ROOT"/vendor/markdown-it-dsfr-*.tgz "$ROOT/vendor/markdown-it-dsfr.tgz"
 echo ">> OK: vendor/markdown-it-dsfr.tgz"

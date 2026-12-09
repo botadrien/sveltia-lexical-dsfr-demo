@@ -13,10 +13,12 @@ comme **vrais nœuds Lexical** dans l'éditeur riche de [Sveltia CMS](https://sv
   expose une API publique `CMS.registerLexicalNode(...)` qui enregistre des nœuds
   Lexical natifs (avec leurs transformers markdown, raccourcis, menu « Insérer » et
   rendu dans l'aperçu) dans tous les champs riches du CMS.
-- [`lexical-dsfr`](https://github.com/botadrien/lexical-dsfr) utilise cette API via un
-  seul appel — `registerLexicalDsfr(CMS)` — pour rendre éditables en WYSIWYG les
-  composants DSFR : alerte, encadré (*callout*), mise en relief (*highlight*),
-  citation (*quote*) et accordéon.
+- [`lexical-dsfr`](https://github.com/botadrien/lexical-dsfr) est une **extension Lexical
+  pure** (aucun couplage CMS) : nœuds DSFR + transformers + `DSFR_EXTENSION`
+  (`defineExtension`). C'est ce repo qui fait le câblage hôte — `admin/register-dsfr.js`
+  appelle `CMS.registerLexicalNode(...)` pour chacun des 5 composants (alerte, encadré
+  *callout*, mise en relief *highlight*, citation *quote*, accordéon) — pour les rendre
+  éditables en WYSIWYG.
 - Le contenu est stocké en **markdown** avec la syntaxe `:::severity Titre … :::` /
   `??? Titre … ???` (compatible
   [`markdown-it-dsfr`](https://github.com/botadrien/doc-rdv-service-public-eleventy/tree/main/packages/markdown-it-dsfr)),
@@ -31,8 +33,8 @@ comme **vrais nœuds Lexical** dans l'éditeur riche de [Sveltia CMS](https://sv
 
 ```js
 // admin/index.js
-import { CMS } from '@sveltia/cms';
-import { registerLexicalDsfr } from 'lexical-dsfr';
+import CMS from '@sveltia/cms';
+import { registerLexicalDsfr } from './register-dsfr.js'; // câblage hôte CMS.registerLexicalNode
 import 'lexical-dsfr/style.css';
 
 registerLexicalDsfr(CMS); // enregistre les 5 composants DSFR comme nœuds Lexical
@@ -57,11 +59,13 @@ changer la sévérité d'une alerte.
 
 ```bash
 # 1. Builder le vendor : clone + build du fork sveltia-cms (branche feat/register-lexical-node)
-#    → vendor/sveltia-cms.tgz, et copie de markdown-it-dsfr → vendor-src/
+#    → vendor/sveltia-cms.tgz, et package markdown-it-dsfr → vendor/markdown-it-dsfr.tgz
 bash scripts/build-vendor.sh   # nécessite pnpm 12 (corepack) et node 22
 
-# 2. Installer (--ignore-scripts : le preinstall de @gouvfr/dsfr échoue hors CI)
-npm ci --ignore-scripts
+# 2. Installer (--ignore-scripts : le preinstall de @gouvfr/dsfr échoue hors CI).
+#    `npm install` et non `npm ci` : les tgz vendored sont regénérés à chaque run
+#    de build-vendor.sh, leur integrity ne correspond plus au lockfile.
+npm install --ignore-scripts --no-audit --no-fund
 
 # 3. Builder et servir
 npm run build
@@ -77,7 +81,9 @@ npm run test:e2e:prod                        # contre le site GitHub Pages en pr
 ```
 index.html + src/main.js          page publique : rend le markdown (OPFS d'abord, seed sinon)
                                   avec markdown-it + markdown-it-dsfr
-admin/index.html + admin/index.js admin Sveltia CMS : registerLexicalDsfr(CMS) + CMS.init()
+admin/index.html + admin/index.js admin Sveltia CMS : CMS.init()
+admin/register-dsfr.js             câblage hôte : CMS.registerLexicalNode(…) × 5 composants
+                                  (lexical-dsfr reste une extension Lexical pure)
 public/admin/config.yml           config CMS (backend test-repo, collection « content »)
 public/seed/                      manifeste + contenu seed (seeding OPFS au premier lancement)
 scripts/build-vendor.sh           build le fork sveltia-cms en .tgz + vendorise markdown-it-dsfr
