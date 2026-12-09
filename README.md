@@ -9,10 +9,14 @@ comme **vrais nœuds Lexical** dans l'éditeur riche de [Sveltia CMS](https://sv
 ## Ce que ça démontre
 
 - Le fork minimal de Sveltia CMS (`botadrien/sveltia-cms`, branche
-  [`feat/register-lexical-node`](https://github.com/botadrien/sveltia-cms/tree/feat/register-lexical-node))
+  [`feat/register-lexical-node-on-editor-init`](https://github.com/botadrien/sveltia-cms/tree/feat/register-lexical-node-on-editor-init))
   expose une API publique `CMS.registerLexicalNode(...)` qui enregistre des nœuds
   Lexical natifs (avec leurs transformers markdown, raccourcis, menu « Insérer » et
-  rendu dans l'aperçu) dans tous les champs riches du CMS.
+  rendu dans l'aperçu) dans tous les champs riches du CMS. Le hook `register(editor)`
+  de chaque nœud est branché via la prop `onEditorInit` du fork
+  [`botadrien/sveltia-ui`](https://github.com/botadrien/sveltia-ui) (branche
+  `feat/expose-lexical-editor`), qui expose l'instance Lexical du `TextEditor` —
+  aucun accès au DOM nécessaire côté CMS.
 - [`lexical-dsfr`](https://github.com/botadrien/lexical-dsfr) est une **extension Lexical
   pure** (aucun couplage CMS) : nœuds DSFR + transformers + `DSFR_EXTENSION`
   (`defineExtension`). C'est ce repo qui fait le câblage hôte — `admin/register-dsfr.js`
@@ -58,7 +62,8 @@ changer la sévérité d'une alerte.
 ## Développement local
 
 ```bash
-# 1. Builder le vendor : clone + build du fork sveltia-cms (branche feat/register-lexical-node)
+# 1. Builder le vendor : clone + build du fork sveltia-ui (feat/expose-lexical-editor)
+#    puis du fork sveltia-cms (feat/register-lexical-node-on-editor-init, qui en dépend)
 #    → vendor/sveltia-cms.tgz (markdown-it-dsfr est une dépendance git directe)
 bash scripts/build-vendor.sh   # nécessite pnpm 12 (corepack) et node 22
 
@@ -97,7 +102,8 @@ e2e/demo.spec.js                  tests Playwright : rendu front, sign-in, édit
 
 | Repo | Rôle |
 | --- | --- |
-| [`botadrien/sveltia-cms`](https://github.com/botadrien/sveltia-cms) (branche `feat/register-lexical-node`) | fork minimal de Sveltia CMS exposant `CMS.registerLexicalNode()` |
+| [`botadrien/sveltia-cms`](https://github.com/botadrien/sveltia-cms) (branche `feat/register-lexical-node-on-editor-init`) | fork minimal de Sveltia CMS exposant `CMS.registerLexicalNode()` ; branche `feat/register-lexical-node` = variante avec `MutationObserver` (sans fork ui) |
+| [`botadrien/sveltia-ui`](https://github.com/botadrien/sveltia-ui) (branche `feat/expose-lexical-editor`) | fork minimal de `@sveltia/ui` : props `onEditorInit` et `extensions` sur `TextEditor`/`CodeEditor` |
 | [`botadrien/lexical-dsfr`](https://github.com/botadrien/lexical-dsfr) | nœuds Lexical DSFR + `registerLexicalDsfr(CMS)` |
 | [`botadrien/markdown-it-dsfr`](https://github.com/botadrien/markdown-it-dsfr) | plugin markdown-it des conteneurs DSFR (`:::…:::` / `???…???`), extrait de doc-rdv-service-public-eleventy ; la syntaxe est aussi celle round-trippée par lexical-dsfr |
 | ce repo | la démo + sa CI + ses tests E2E |
