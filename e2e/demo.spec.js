@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 /**
  * E2E de la démo Sveltia × lexical-dsfr.
  *
- * Objectif : valider l'intégration Sveltia (fork `CMS.registerLexicalNode`) ×
+ * Objectif : valider l'intégration Sveltia (fork `CMS.registerEditorComponent({ node, … })`) ×
  * lexical-dsfr, c'est-à-dire le câblage complet :
  *   enregistrement des nœuds DSFR → menu Insérer → insertion WYSIWYG →
  *   overlay d'outils → raccourci markdown `:::…:::` → export markdown →

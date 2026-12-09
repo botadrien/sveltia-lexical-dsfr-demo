@@ -3,10 +3,10 @@
  *
  * lexical-dsfr est une extension Lexical pure (DSFR_EXTENSION) : elle ne connaît
  * aucun CMS. C'est ici, côté projet, qu'on enregistre chaque composant DSFR auprès
- * de l'API du fork : CMS.registerLexicalNode({ id, label, icon, node, transformer,
+ * de l'API du fork : CMS.registerEditorComponent({ id, label, icon, node, transformer,
  * createNode, createMarkdown, pattern, toPreview, register }).
  *
- * Voir la branche feat/register-lexical-node de botadrien/sveltia-cms.
+ * Voir la branche feat/register-lexical-node-on-editor-init de botadrien/sveltia-cms.
  */
 import MarkdownIt from 'markdown-it';
 import {
@@ -127,11 +127,12 @@ const COMPONENTS = [
  *
  * Chaque nœud apparaît dans le menu « Insérer » des champs `markdown`/`richtext` où
  * il est listé dans `editor_components`, est éditable inline (WYSIWYG), et round-trip
- * en markdown `:::…:::` / `???…???`. Le hook `register` (phase register de
- * DSFR_EXTENSION) branche par éditeur l'overlay d'outils et la navigation clavier.
+ * en markdown `:::…:::` / `???…???`. Le hook `register` tourne dans la phase `register`
+ * de l'extension Lexical que le CMS construit pour chaque nœud (prop `extensions` du fork
+ * sveltia-ui) : il branche par éditeur l'overlay d'outils et la navigation clavier.
  */
 export function registerLexicalDsfr(CMS) {
   for (const component of COMPONENTS) {
-    CMS.registerLexicalNode({ ...component, register: registerDsfrEditor });
+    CMS.registerEditorComponent({ ...component, register: registerDsfrEditor });
   }
 }
