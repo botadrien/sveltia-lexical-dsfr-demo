@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # sveltia-cms (fork) est buildé depuis la branche feat/register-lexical-node
+      # → vendor/sveltia-cms.tgz ; le lockfile du fork requiert pnpm 12
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - name: Build vendor (sveltia-cms fork + markdown-it-dsfr)
+        run: bash scripts/build-vendor.sh
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Install Playwright chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Build demo
+        run: npm run build
+
+      - name: Run E2E tests (local preview)
+        run: npx playwright test

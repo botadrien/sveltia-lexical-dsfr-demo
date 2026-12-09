@@ -1,0 +1,24 @@
+backend:
+  name: test-repo
+
+media_folder: static/media
+public_folder: /media
+
+collections:
+  - name: pages
+    label: Pages
+    label_singular: Page
+    folder: content
+    create: false
+    slug: '{{slug}}'
+    fields:
+      - { name: title, label: Titre, widget: string }
+      - name: body
+        label: Contenu
+        widget: markdown
+        editor_components:
+          - dsfr-alert
+          - dsfr-callout
+          - dsfr-highlight
+          - dsfr-quote
+          - dsfr-accordion

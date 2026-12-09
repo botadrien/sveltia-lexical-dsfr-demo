@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Démo Sveltia × lexical-dsfr</title>
+  </head>
+  <body>
+    <header class="fr-header" role="banner">
+      <div class="fr-header__body">
+        <div class="fr-container">
+          <div class="fr-header__body-row">
+            <div class="fr-header__brand">
+              <p class="fr-logo">Démo<br />Sveltia × lexical-dsfr</p>
+            </div>
+            <div class="fr-header__tools">
+              <a class="fr-btn" href="%BASE_URL%admin/">Ouvrir l'éditeur</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main class="fr-container fr-py-6w">
+      <div id="content">Chargement…</div>
+      <p class="fr-text--sm fr-mt-4w">
+        Cette page rend le markdown avec <code>markdown-it-dsfr</code> — la même syntaxe
+        <code>:::…:::</code> / <code>???…???</code> que celle éditée et stockée par
+        <a href="%BASE_URL%admin/">l'éditeur Sveltia</a> (composants DSFR en nœuds Lexical).
+        Si vous avez édité la page dans l'admin sur ce navigateur, c'est la version de l'OPFS
+        qui est affichée.
+      </p>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
