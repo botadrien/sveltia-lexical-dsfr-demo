@@ -132,9 +132,17 @@ test('3. intégration : raccourci ::: + insert menu + overlay + export + persist
   const saveBtn = page.getByRole('button', { name: 'Save', exact: true });
   await saveBtn.click();
   // Attendre la fin réelle de la sauvegarde (écriture OPFS async du backend
-  // test-repo) avant de recharger, sinon le reload peut interrompre l'écriture.
-  await expect(saveBtn).toBeDisabled({ timeout: 30_000 });
-  await page.reload();
+  // test-repo) avant de recharger : selon le timing, Sveltia reste sur l'éditeur
+  // (bouton Save repassé disabled) ou revient à la liste des entrées.
+  await Promise.race([
+    expect(saveBtn).toBeDisabled({ timeout: 30_000 }),
+    page.getByRole('row', { name: /édition simple/i }).waitFor({ state: 'visible', timeout: 30_000 }),
+  ]);
+  // ERR_ABORTED arrive si une navigation est en cours au moment du reload :
+  // domcontentloaded + un retry suffisent.
+  await page
+    .reload({ waitUntil: 'domcontentloaded' })
+    .catch(() => page.reload({ waitUntil: 'domcontentloaded' }));
   await signIn(page);
   const editor2 = await openEntry(page, /édition simple/i);
   await expect(editor2.locator('.fr-alert--success')).toBeVisible();
