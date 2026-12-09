@@ -21,7 +21,7 @@ comme **vrais nœuds Lexical** dans l'éditeur riche de [Sveltia CMS](https://sv
   éditables en WYSIWYG.
 - Le contenu est stocké en **markdown** avec la syntaxe `:::severity Titre … :::` /
   `??? Titre … ???` (compatible
-  [`markdown-it-dsfr`](https://github.com/botadrien/doc-rdv-service-public-eleventy/tree/main/packages/markdown-it-dsfr)),
+  [`markdown-it-dsfr`](https://github.com/botadrien/markdown-it-dsfr)),
   donc lisible et versionnable avec n'importe quel outil markdown.
 - La page d'accueil rend ce même markdown côté front avec `markdown-it` +
   `markdown-it-dsfr`.
@@ -59,7 +59,7 @@ changer la sévérité d'une alerte.
 
 ```bash
 # 1. Builder le vendor : clone + build du fork sveltia-cms (branche feat/register-lexical-node)
-#    → vendor/sveltia-cms.tgz, et package markdown-it-dsfr → vendor/markdown-it-dsfr.tgz
+#    → vendor/sveltia-cms.tgz (markdown-it-dsfr est une dépendance git directe)
 bash scripts/build-vendor.sh   # nécessite pnpm 12 (corepack) et node 22
 
 # 2. Installer (--ignore-scripts : le preinstall de @gouvfr/dsfr échoue hors CI).
@@ -86,7 +86,7 @@ admin/register-dsfr.js             câblage hôte : CMS.registerLexicalNode(…)
                                   (lexical-dsfr reste une extension Lexical pure)
 public/admin/config.yml           config CMS (backend test-repo, collection « content »)
 public/seed/                      manifeste + contenu seed (seeding OPFS au premier lancement)
-scripts/build-vendor.sh           build le fork sveltia-cms en .tgz + vendorise markdown-it-dsfr
+scripts/build-vendor.sh           build le fork sveltia-cms en .tgz (file:vendor/sveltia-cms.tgz)
 e2e/demo.spec.js                  tests Playwright : rendu front, sign-in, édition WYSIWYG,
                                   raccourcis :::, overlay sévérité, persistance OPFS
 .github/workflows/                ci.yml (build + e2e local), deploy.yml (GitHub Pages),
@@ -99,5 +99,5 @@ e2e/demo.spec.js                  tests Playwright : rendu front, sign-in, édit
 | --- | --- |
 | [`botadrien/sveltia-cms`](https://github.com/botadrien/sveltia-cms) (branche `feat/register-lexical-node`) | fork minimal de Sveltia CMS exposant `CMS.registerLexicalNode()` |
 | [`botadrien/lexical-dsfr`](https://github.com/botadrien/lexical-dsfr) | nœuds Lexical DSFR + `registerLexicalDsfr(CMS)` |
-| [`botadrien/doc-rdv-service-public-eleventy`](https://github.com/botadrien/doc-rdv-service-public-eleventy) | source du plugin `markdown-it-dsfr` (vendored ici) |
+| [`botadrien/markdown-it-dsfr`](https://github.com/botadrien/markdown-it-dsfr) | plugin markdown-it des conteneurs DSFR (`:::…:::` / `???…???`), extrait de doc-rdv-service-public-eleventy ; la syntaxe est aussi celle round-trippée par lexical-dsfr |
 | ce repo | la démo + sa CI + ses tests E2E |

@@ -17,7 +17,7 @@
     "@sveltia/cms": "file:vendor/sveltia-cms.tgz",
     "lexical-dsfr": "github:botadrien/lexical-dsfr#main",
     "markdown-it": "14.1.0",
-    "markdown-it-dsfr": "file:vendor/markdown-it-dsfr.tgz"
+    "markdown-it-dsfr": "github:botadrien/markdown-it-dsfr#main"
   },
   "overrides": {
     "lexical": "0.54.0",
