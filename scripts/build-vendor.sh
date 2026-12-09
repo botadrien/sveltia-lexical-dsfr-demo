@@ -51,3 +51,10 @@ sed -i.bak \
   vendor-src/markdown-it-dsfr/containers.js
 rm -f vendor-src/markdown-it-dsfr/containers.js.bak
 echo ">> OK: vendor-src/markdown-it-dsfr"
+
+# On le pack en tgz (comme sveltia-cms) : consommé via file:vendor/*.tgz, npm ci
+# copie alors un vrai dossier dans node_modules (le symlink file:<dossier> n'est
+# pas créé de façon fiable selon les versions de npm → build cassé en CI).
+(cd vendor-src/markdown-it-dsfr && npm pack --pack-destination ../../vendor/ >/dev/null)
+mv vendor/markdown-it-dsfr-*.tgz vendor/markdown-it-dsfr.tgz
+echo ">> OK: vendor/markdown-it-dsfr.tgz"
