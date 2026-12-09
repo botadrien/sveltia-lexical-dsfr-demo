@@ -36,10 +36,10 @@ jobs:
         run: git config --global url."https://github.com/".insteadOf "ssh://git@github.com/"
 
       - name: Install dependencies
-        # npm install (et pas npm ci) : les tgz vendored (vendor/*.tgz) sont
-        # re-générés à chaque run par build-vendor.sh, leur integrity change
-        # donc à chaque build → npm ci le prenait pour une corruption.
-        run: npm install --ignore-scripts --no-audit --no-fund
+        # npm install sans package-lock : les tgz vendored (vendor/*.tgz) sont
+        # re-générés à chaque run par build-vendor.sh, leur integrity change à
+        # chaque build → npm le prenait pour une corruption (ENOENT au retry).
+        run: npm install --ignore-scripts --no-audit --no-fund --package-lock=false
 
       - name: Build demo
         run: npm run build
