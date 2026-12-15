@@ -72,6 +72,10 @@ test('1. la page d\'accueil rend les composants DSFR du seed (markdown-it-dsfr)'
   await expect(page.locator('#content .fr-alert--info')).toBeVisible();
   await expect(page.locator('#content .fr-callout')).toBeVisible();
   await expect(page.locator('#content .fr-accordion')).toBeVisible();
+  // composants définis côté hôte (admin/lexical-extra.js), rendus par les règles
+  // markdown-it-container de src/main.js
+  await expect(page.locator('#content .fr-notice')).toBeVisible();
+  await expect(page.locator('#content .fr-card')).toBeVisible();
 });
 
 test('2. sign-in test-repo : les deux entrées seed apparaissent dans la liste', async ({ page }) => {
@@ -157,6 +161,9 @@ test('4. import du seed riche : les composants DSFR de « Accueil » s\'affichen
   await expect(editor.locator('.fr-alert--info')).toBeVisible();
   await expect(editor.locator('.fr-callout')).toBeVisible();
   await expect(editor.locator('.fr-accordion')).toBeVisible();
+  // composants côté hôte importés depuis le markdown du seed
+  await expect(editor.locator('.fr-notice')).toBeVisible();
+  await expect(editor.locator('.fr-card')).toBeVisible();
 });
 
 test('5. régression : un dépôt OPFS déjà utilisé par une autre démo sur cette origine ne fait pas apparaître ses entrées', async ({

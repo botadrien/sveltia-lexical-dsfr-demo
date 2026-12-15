@@ -22,3 +22,5 @@ collections:
           - dsfr-highlight
           - dsfr-quote
           - dsfr-accordion
+          - dsfr-card
+          - dsfr-notice

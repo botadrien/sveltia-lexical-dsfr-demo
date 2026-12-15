@@ -21,7 +21,7 @@ comme **vrais nœuds Lexical** dans l'éditeur riche de [Sveltia CMS](https://sv
 - [`lexical-dsfr`](https://github.com/botadrien/lexical-dsfr) est une **extension Lexical
   pure** (aucun couplage CMS) : nœuds DSFR + transformers + `DSFR_EXTENSION`
   (`defineExtension`). C'est ce repo qui fait le câblage hôte — `admin/register-dsfr.js`
-  appelle `CMS.registerEditorComponent({ node, … })` pour chacun des 5 composants (alerte, encadré
+  appelle `CMS.registerEditorComponent({ node, … })` pour chacun des 7 composants (alerte, encadré
   *callout*, mise en relief *highlight*, citation *quote*, accordéon) — pour les rendre
   éditables en WYSIWYG.
 - Le contenu est stocké en **markdown** avec la syntaxe `:::severity Titre … :::` /
@@ -47,7 +47,7 @@ import CMS from '@sveltia/cms';
 import { registerLexicalDsfr } from './register-dsfr.js'; // câblage hôte CMS.registerEditorComponent
 import 'lexical-dsfr/style.css';
 
-registerLexicalDsfr(CMS); // enregistre les 5 composants DSFR comme nœuds Lexical
+registerLexicalDsfr(CMS); // enregistre les 7 composants DSFR comme nœuds Lexical
 CMS.init();
 ```
 
@@ -58,7 +58,8 @@ collections:
     folder: content
     fields:
       - { label: Body, name: body, widget: markdown,
-          editor_components: [dsfr-alert, dsfr-callout, dsfr-highlight, dsfr-quote, dsfr-accordion] }
+          editor_components: [dsfr-alert, dsfr-callout, dsfr-highlight, dsfr-quote, dsfr-accordion,
+                           dsfr-card, dsfr-notice] }
 ```
 
 Dans l'éditeur : menu **Insérer → Alerte / Encadré / …**, ou raccourcis markdown
@@ -93,7 +94,8 @@ npm run test:e2e:prod                        # contre le site GitHub Pages en pr
 index.html + src/main.js          page publique : rend le markdown (OPFS d'abord, seed sinon)
                                   avec markdown-it + markdown-it-dsfr
 admin/index.html + admin/index.js admin Sveltia CMS : CMS.init()
-admin/register-dsfr.js             câblage hôte : CMS.registerEditorComponent({ node, … }) × 5 composants
+admin/register-dsfr.js             câblage hôte : CMS.registerEditorComponent({ node, … }) × 5 composants lexical-dsfr
+admin/lexical-extra.js              carte (fr-card) + notice (fr-notice) définis côté hôte sur les briques de lexical-dsfr
                                   (lexical-dsfr reste une extension Lexical pure)
 public/admin/config.yml           config CMS (backend test-repo, collection « content »)
 public/seed/                      manifeste + contenu seed (seeding OPFS au premier lancement)

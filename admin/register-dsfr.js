@@ -28,6 +28,7 @@ import {
   $createHighlightNode,
   $createQuoteNode,
 } from 'lexical-dsfr';
+import { EXTRA_COMPONENTS } from './lexical-extra.js';
 
 // markdown-it pur pour les aperçus (markdown-it-dsfr est CJS → casse le bundle Vite)
 const md = new MarkdownIt({ html: false, linkify: true });
@@ -45,8 +46,9 @@ const previewTitle = (title, cls) => {
 const previewBody = (body) => md.render(body ?? '');
 
 /**
- * Les 5 composants DSFR enregistrés par registerLexicalDsfr(CMS), dans l'ordre du
- * menu « Insérer ». Le titre éventuel d'un conteneur est sa 1ʳᵉ ligne, en gras.
+ * Les 5 composants DSFR de lexical-dsfr + les 2 composants définis côté hôte dans
+ * lexical-extra.js (carte, notice), dans l'ordre du menu « Insérer ». Le titre
+ * éventuel d'un conteneur est sa 1ʳᵉ ligne, en gras.
  */
 const COMPONENTS = [
   {
@@ -132,7 +134,7 @@ const COMPONENTS = [
  * sveltia-ui) : il branche par éditeur l'overlay d'outils et la navigation clavier.
  */
 export function registerLexicalDsfr(CMS) {
-  for (const component of COMPONENTS) {
+  for (const component of [...COMPONENTS, ...EXTRA_COMPONENTS]) {
     CMS.registerEditorComponent({ ...component, register: registerDsfrEditor });
   }
 }

@@ -22,3 +22,16 @@ Le contenu est stocké en markdown `:::…:::` / `???…???`, la syntaxe
 **Comment insérer une alerte ?** Menu « Insérer » → « Alerte », ou tapez
 `:::warning Titre` dans l'éditeur.
 ???
+
+:::notice Composants définis côté hôte
+Carte et notice ne viennent pas de `lexical-dsfr` : elles sont définies dans ce
+repo (`admin/lexical-extra.js`) sur les briques exportées par la lib
+(`DsfrContainerNode`, `createDsfrContainerTransformer`), preuve que le fork
+accepte n'importe quel nœud Lexical.
+:::
+
+:::card /sveltia-lexical-dsfr-demo/admin/
+**Ouvrir l'éditeur**
+Insérez une carte depuis le menu « Insérer » → « Carte », ou tapez `:::card /lien`
+dans l'éditeur.
+:::
