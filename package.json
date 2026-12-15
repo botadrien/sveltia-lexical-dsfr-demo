@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Démo live : Sveltia CMS (fork CMS.registerLexicalNode) × lexical-dsfr — déployée sur GitHub Pages",
+  "description": "Démo live : Sveltia CMS (fork maintenu botadrien, CMS.registerEditorComponent avec nœud Lexical — refusé upstream 2026-12-15) × lexical-dsfr — déployée sur GitHub Pages",
   "scripts": {
     "vendor": "bash scripts/build-vendor.sh",
     "dev": "vite",
